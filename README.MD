@@ -83,14 +83,16 @@ mortgage-calculator-pro/
 │   │   │   ├── layout/             # Layout components
 │   │   │   └── common/             # Shared components
 │   │   ├── contexts/               # React contexts
-│   │   │   ├── AppContext.js       # Application state
-│   │   │   └── CurrencyContext.js  # Currency management
+│   │   │   ├── AppContext.jsx      # Application state
+│   │   │   └── CurrencyContext.jsx # Currency management
 │   │   ├── api/                    # API communication
 │   │   ├── utils/                  # Utility functions
-│   │   ├── App.js                  # Main application component
-│   │   └── index.js                # Application entry point
+│   │   ├── App.jsx                 # Main application component
+│   │   └── main.jsx                # Application entry point (Vite)
 │   ├── package.json                # Frontend dependencies
+│   ├── vite.config.js              # Vite + vitest configuration
 │   ├── tailwind.config.js          # TailwindCSS configuration
+│   ├── nginx.conf                  # Nginx (SPA + /api proxy)
 │   └── Dockerfile                  # Frontend container
 │
 ├── 🐍 backend/                     # Flask API server
@@ -110,7 +112,6 @@ mortgage-calculator-pro/
 │   └── Dockerfile                  # Backend container
 │
 ├── 🐳 docker-compose.yml           # Development environment
-├── 📄 nginx.conf                   # Nginx configuration
 ├── 📋 README.md                    # Project documentation
 └── 📜 LICENSE                      # MIT License
 ```
@@ -118,61 +119,49 @@ mortgage-calculator-pro/
 ## 🚀 Getting Started
 
 ### Prerequisites
-- **Node.js**: 16.0 or higher
-- **Python**: 3.9 or higher
-- **Docker**: Optional but recommended for easy setup
+- **Node.js** 20.19+ (22 recommended) for the frontend
+- **Python** 3.10+ for the backend
+- **Docker** with Compose v2.24+ (optional)
 
-### Quick Start with Docker (Recommended)
+### Configuration
+Copy `backend/.env.example` to `backend/.env` and set `OPENAI_API_KEY` (only needed for the AI tab; the rest works without it).
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/imnotkeril/mortgage_pro.git
-   cd mortgage_pro
-   ```
+| Variable | Default | Purpose |
+|---|---|---|
+| `OPENAI_API_KEY` | – | Enables `/api/ai/*` (503 without it) |
+| `OPENAI_MODEL` | `gpt-4` | OpenAI model |
+| `CORS_ORIGINS` | localhost dev origins | Comma-separated allowed origins |
+| `RATE_LIMIT_PER_MIN` / `AI_RATE_LIMIT_PER_MIN` | `120` / `10` | Per-IP limits |
+| `FLASK_DEBUG` | off | Set `1` for dev only |
+| `HOST` / `PORT` | `127.0.0.1` / `5000` | Dev server bind |
+| `VITE_API_URL` (frontend) | `/api` | API base URL at build time |
 
-2. **Start the application**
-   ```bash
-   docker-compose up -d
-   ```
-
-3. **Access the application**
-   - Frontend: http://localhost (port 80)
-   - Backend API: http://localhost:5000 (also proxied at http://localhost/api/)
-   - Note: Docker setup is currently not working out of the box (see docs/AUDIT_2026-10-24.md); use Manual Installation below.
-
-### Manual Installation
-
-#### Backend Setup
+### Docker
 ```bash
-# Navigate to backend directory
-cd backend
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Start the API server
-python run.py --mode=api
+docker compose up --build
 ```
+Open http://localhost:8080 (bound to 127.0.0.1; change with `WEB_PORT`). nginx serves the SPA and proxies `/api/` to the backend, which is not exposed to the host.
 
-#### Frontend Setup
+### Manual
 ```bash
-# Navigate to frontend directory
+# Backend
+python -m venv .venv
+.venv\Scriptsctivate            # Linux/macOS: source .venv/bin/activate
+pip install -r backend/requirements.txt
+python backend/run.py             # http://127.0.0.1:5000
+
+# Frontend (second terminal)
 cd frontend
-
-# Install dependencies
 npm install
-
-# Start development server
-npm start
+npm run dev                       # http://localhost:5173 (proxies /api to :5000)
 ```
 
-The application will be available at:
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:5000
+### Tests
+```bash
+pip install -r backend/requirements-dev.txt
+python -m pytest backend/tests    # API + core logic
+cd frontend && npm test           # vitest
+```
 
 ## 💡 Core Features
 
@@ -290,13 +279,13 @@ All endpoints accept JSON requests and return structured JSON responses with det
 ## 🧪 Testing & Quality Assurance
 
 ### Comprehensive Testing Suite
-- **Backend Testing**: not implemented yet (`backend/tests/` is empty)
-- **Frontend Testing**: Jest and React Testing Library for component testing
+- **Backend Testing**: pytest suite for core calculations and API behaviour (validation, limits, CORS, rate limit)
+- **Frontend Testing**: Vitest and React Testing Library (smoke tests)
 - **Integration Testing**: End-to-end testing with Docker Compose
 - **API Testing**: Automated testing of all endpoints and edge cases
 
 ### Code Quality Standards
-- **Linting**: ESLint for JavaScript and Black for Python
+- **Linting**: not configured yet
 - **Type Safety**: PropTypes validation and consistent coding patterns
 - **Performance**: Optimized calculations and efficient rendering
 - **Accessibility**: WCAG compliance and keyboard navigation support
@@ -361,7 +350,7 @@ We welcome contributions from the financial technology community!
 5. **Submit a pull request**
 
 ### Contribution Guidelines
-- **Code Quality**: Follow ESLint and Black formatting standards
+- **Code Quality**: Keep the existing code style
 - **Testing**: Maintain test coverage above 80%
 - **Documentation**: Update README and API docs for new features
 - **Performance**: Ensure changes don't degrade application performance
@@ -387,7 +376,7 @@ We welcome contributions from the financial technology community!
 
 ## 📄 License
 
-MIT License (a `LICENSE` file has not been added to the repository yet).
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## 🙏 Acknowledgments
 
