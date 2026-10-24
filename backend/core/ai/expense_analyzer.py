@@ -156,7 +156,7 @@ class ExpenseAnalyzer:
         
         # Extract numbers and currency symbols
         # Pattern: number followed by currency or category keywords
-            patterns = {
+        patterns = {
             'utilities': r'(\d+(?:\.\d+)?)\s*(?:usd|\$|eur|€|gbp|£|rub|₽|руб).*?(?:utilities|electricity|gas|water|heating|internet|phone)',
             'transportation': r'(\d+(?:\.\d+)?)\s*(?:usd|\$|eur|€|gbp|£|rub|₽|руб).*?(?:car|automobile|transport|gasoline|fuel|parking|taxi|metro)',
             'food': r'(\d+(?:\.\d+)?)\s*(?:usd|\$|eur|€|gbp|£|rub|₽|руб).*?(?:food|groceries|restaurant|cafe)',
