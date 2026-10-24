@@ -87,13 +87,14 @@ def forecast_property_value(initial_value, growth_rate, years,
         # This is a simplified simulation for demonstration
         X = np.array(range(months)).reshape(-1, 1)
         y = np.zeros(months)
+        rng = np.random.default_rng(42)  # fixed seed: forecast must be reproducible
 
         # Generate synthetic historical pattern with some noise
         for i in range(months):
             month_in_year = i % 12
             seasonal_factor = seasonal_factors[month_in_year]
             growth_factor = (1 + monthly_growth_rate) ** i
-            noise_factor = 1 + np.random.normal(0, 0.005)  # Random noise
+            noise_factor = 1 + rng.normal(0, 0.005)  # Random noise
 
             y[i] = initial_value * growth_factor * seasonal_factor * noise_factor
 

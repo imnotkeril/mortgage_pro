@@ -3,10 +3,13 @@ Intelligent Mortgage Advisor Chatbot
 Uses OpenAI API to provide mortgage advice and answer questions
 """
 
+import logging
 import os
 from typing import Dict, Optional
 from openai import OpenAI
 from backend.core.ai.config import OPENAI_API_KEY, OPENAI_MODEL, MORTGAGE_ADVISOR_PROMPT
+
+logger = logging.getLogger(__name__)
 
 
 class MortgageAdvisorChatbot:
