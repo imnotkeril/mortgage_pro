@@ -78,8 +78,9 @@ class MortgageAdvisorChatbot:
             
             return response.choices[0].message.content
             
-        except Exception as e:
-            return f"Извините, произошла ошибка при обработке вашего запроса: {str(e)}"
+        except Exception:
+            logger.exception("OpenAI chat request failed")
+            return "Sorry, the AI service is temporarily unavailable. Please try again later."
     
     def explain_calculation(self, calculation_type: str, parameters: Dict) -> str:
         """

@@ -45,3 +45,16 @@ def test_convert_currency():
     assert convert_currency(100, 'USD', 'EUR') == pytest.approx(85)
     with pytest.raises(ValueError):
         convert_currency(100, 'USD', 'GBP')
+
+
+def test_chatbot_error_does_not_leak_details(monkeypatch):
+    from backend.core.ai.chatbot import MortgageAdvisorChatbot
+
+    bot = MortgageAdvisorChatbot(api_key='sk-test-secret-value')
+
+    def boom(*args, **kwargs):
+        raise RuntimeError('Incorrect API key provided: sk-test-secret-value')
+
+    monkeypatch.setattr(bot.client.chat.completions, 'create', boom)
+    reply = bot.chat('hello')
+    assert 'sk-test' not in reply
