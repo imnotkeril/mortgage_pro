@@ -45,8 +45,8 @@ const Calculator = () => {
       }
       
       // Check if interest rate is valid
-      if (localParams.interestRate <= 0) {
-        setError('Interest rate must be greater than 0');
+      if (localParams.interestRate < 0) {
+        setError('Interest rate must not be negative');
         return;
       }
 
@@ -81,8 +81,9 @@ const Calculator = () => {
       }
     };
 
-    // Perform calculation only if parameters have changed
+    // Calculate on first load (no results yet) and whenever parameters change
     if (
+      calculationResults.schedule.length === 0 ||
       localParams.propertyValue !== mortgageParams.propertyValue ||
       localParams.downPayment !== mortgageParams.downPayment ||
       localParams.interestRate !== mortgageParams.interestRate ||
