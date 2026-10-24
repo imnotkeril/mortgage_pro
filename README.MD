@@ -136,9 +136,9 @@ mortgage-calculator-pro/
    ```
 
 3. **Access the application**
-   - Frontend: http://localhost:3000
-   - Backend API: http://localhost:5000
-   - API Documentation: http://localhost:5000/api
+   - Frontend: http://localhost (port 80)
+   - Backend API: http://localhost:5000 (also proxied at http://localhost/api/)
+   - Note: Docker setup is currently not working out of the box (see docs/AUDIT_2026-10-24.md); use Manual Installation below.
 
 ### Manual Installation
 
@@ -290,7 +290,7 @@ All endpoints accept JSON requests and return structured JSON responses with det
 ## 🧪 Testing & Quality Assurance
 
 ### Comprehensive Testing Suite
-- **Backend Testing**: Python unittest framework with 90%+ coverage
+- **Backend Testing**: not implemented yet (`backend/tests/` is empty)
 - **Frontend Testing**: Jest and React Testing Library for component testing
 - **Integration Testing**: End-to-end testing with Docker Compose
 - **API Testing**: Automated testing of all endpoints and edge cases
@@ -387,7 +387,7 @@ We welcome contributions from the financial technology community!
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT License (a `LICENSE` file has not been added to the repository yet).
 
 ## 🙏 Acknowledgments
 
